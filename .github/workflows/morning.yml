@@ -2,7 +2,7 @@ name: 朝の記事作成
 
 on:
   schedule:
-    - cron: "0 23 * * 0-4"   # 日本時間 月〜金の朝8時
+    - cron: "30 0 * * 1-5"   # 日本時間 月〜金の朝9時30分
   workflow_dispatch:
 
 permissions:
