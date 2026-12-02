@@ -24,15 +24,20 @@ jobs:
       - name: 今日が休場日か調べる
         id: check
         run: |
-          pip install jpholiday
+          pip install exchange_calendars
           CLOSED=$(python -c "
-          import datetime, zoneinfo, jpholiday
+          import datetime, zoneinfo
           d = datetime.datetime.now(zoneinfo.ZoneInfo('Asia/Tokyo')).date()
-          closed = d.weekday() >= 5 or jpholiday.is_holiday(d) or (d.month == 12 and d.day == 31) or (d.month == 1 and d.day <= 3)
+          try:
+              import exchange_calendars as xcals
+              cal = xcals.get_calendar('XTKS')
+              closed = not cal.is_session(str(d))
+          except Exception:
+              closed = d.weekday() >= 5
           print('true' if closed else 'false')
           ")
           echo "closed=$CLOSED" >> "$GITHUB_OUTPUT"
-
+          
       - name: Hugo を準備
         if: steps.check.outputs.closed == 'false'
         uses: peaceiris/actions-hugo@v3
