@@ -1,0 +1,8 @@
+{
+  "files.autoSave": "afterDelay",
+  "gitdoc.enabled": true,
+  "gitdoc.autoCommitDelay": 60000,
+  "gitdoc.autoPush": "onCommit",
+  "gitdoc.pullOnOpen": true,
+  "gitdoc.commitMessageFormat": "[自動保存] YYYY-MM-DD HH:mm"
+}
