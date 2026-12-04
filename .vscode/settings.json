@@ -1,6 +1,6 @@
 {
   "files.autoSave": "afterDelay",
-  "gitdoc.enabled": true,
+  "gitdoc.enabled": false,
   "gitdoc.autoCommitDelay": 60000,
   "gitdoc.autoPush": "onCommit",
   "gitdoc.pullOnOpen": true,
